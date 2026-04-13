@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --background: #5c94fc;
+  --foreground: #ffffff;
+  --accent: #e52521;
+  --accent-dim: #c41e1a;
+  --card: #049cd8;
+  --card-hover: #0388be;
+  --muted: #fbd000;
+  --mario-green: #43b047;
+  --mario-brown: #8b4513;
+  --mario-skin: #ffc0a0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-muted: var(--muted);
+  --color-mario-green: var(--mario-green);
+  --color-mario-brown: var(--mario-brown);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  image-rendering: pixelated;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel, 'Press Start 2P', monospace);
+}
+
+/* Pixel border utility */
+.pixel-border {
+  box-shadow:
+    4px 0 0 0 #000,
+    -4px 0 0 0 #000,
+    0 4px 0 0 #000,
+    0 -4px 0 0 #000;
+}
+
+/* Ground blocks */
+.ground-blocks {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      #8b4513 0px, #8b4513 48px,
+      #a0522d 48px, #a0522d 50px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      #8b4513 0px, #8b4513 48px,
+      #a0522d 48px, #a0522d 50px
+    );
+  background-size: 50px 50px;
+}
+
+/* Question block animation */
+@keyframes block-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.block-bounce {
+  animation: block-bounce 0.3s ease-out;
+}
+
+/* Coin spin */
+@keyframes coin-spin {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.2); }
+}
+
+.coin-spin {
+  animation: coin-spin 1s ease-in-out infinite;
+}
+
+/* Cloud float */
+@keyframes cloud-float {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(20px); }
+}
+
+/* Safe area for notch phones */
+html {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Prevent text overflow with pixel font */
+.font-pixel {
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Touch targets min 44px */
+button, a {
+  min-height: 44px;
+}
+
+/* Scrollbar - pipe style */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #43b047;
+}
+::-webkit-scrollbar-thumb {
+  background: #2d7a31;
+  border: 2px solid #000;
+}
