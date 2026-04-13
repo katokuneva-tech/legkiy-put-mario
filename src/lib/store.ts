@@ -12,8 +12,6 @@ const defaultState: UserState = {
   completedAt: null,
   cravingLogs: [],
   dailyCheckins: [],
-  cigarettesPerDay: 20,
-  pricePerPack: 250,
 };
 
 export function getState(): UserState {

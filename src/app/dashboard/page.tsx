@@ -42,10 +42,7 @@ export default function DashboardPage() {
 
   // Stats
   const diffDays = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
-  const diffHours = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60)));
   const diffMinutes = Math.max(0, Math.floor(diffMs / (1000 * 60)));
-  const cigarettesNotSmoked = diffDays * state.cigarettesPerDay;
-  const moneySaved = Math.round((cigarettesNotSmoked / 20) * state.pricePerPack);
 
   // Healing progress
   const healingMilestones = [
@@ -129,24 +126,6 @@ export default function DashboardPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
-                className="bg-muted pixel-border p-3 text-center text-mario-brown"
-              >
-                <p className="text-lg sm:text-xl font-bold">{moneySaved}₽</p>
-                <p className="text-[7px]">СЭКОНОМЛЕНО</p>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="bg-card pixel-border p-3 text-center"
-              >
-                <p className="text-lg sm:text-xl font-bold">{cigarettesNotSmoked}</p>
-                <p className="text-[7px] text-foreground/80">НЕ ВЫКУРЕНО</p>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
                 className="bg-card pixel-border p-3 text-center"
               >
                 <p className="text-lg sm:text-xl font-bold">

@@ -1,2 +1,2 @@
-:HL["/legkiy-put/_next/static/chunks/0mpfjvjibt7ie.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"ZPPKK638f82Lt5OYMTUp1"}
+:HL["/legkiy-put-mario/_next/static/chunks/0ed90~ng7e31l.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"2Aj0bGSnS1K-EoZrKRHRT"}

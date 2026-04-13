@@ -28,12 +28,9 @@ export default function FinalePage() {
     setMounted(true);
   }, [router]);
 
-  const [cigarettesPerDay, setCigarettesPerDay] = useState(20);
-  const [pricePerPack, setPricePerPack] = useState(250);
-
   function handleCommit() {
     const date = quitDate || new Date().toISOString().split('T')[0];
-    setState({ quitDate: date, completedAt: new Date().toISOString(), cigarettesPerDay, pricePerPack });
+    setState({ quitDate: date, completedAt: new Date().toISOString() });
     setQuitDate(date);
     setCommitted(true);
 
@@ -77,30 +74,6 @@ export default function FinalePage() {
                   onChange={(e) => setQuitDate(e.target.value)}
                   className="bg-card pixel-border px-4 sm:px-6 py-3 text-foreground text-xs sm:text-sm text-center focus:outline-none w-full max-w-[220px]"
                 />
-
-                <div className="w-full max-w-[280px] space-y-2">
-                  <div className="flex items-center gap-2">
-                    <label className="text-[8px] text-muted shrink-0 w-28">Сигарет в день:</label>
-                    <input
-                      type="number"
-                      value={cigarettesPerDay}
-                      onChange={(e) => setCigarettesPerDay(Number(e.target.value) || 1)}
-                      min={1}
-                      max={100}
-                      className="bg-card pixel-border px-3 py-2 text-foreground text-xs text-center focus:outline-none flex-1"
-                    />
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <label className="text-[8px] text-muted shrink-0 w-28">Цена пачки ₽:</label>
-                    <input
-                      type="number"
-                      value={pricePerPack}
-                      onChange={(e) => setPricePerPack(Number(e.target.value) || 1)}
-                      min={1}
-                      className="bg-card pixel-border px-3 py-2 text-foreground text-xs text-center focus:outline-none flex-1"
-                    />
-                  </div>
-                </div>
 
                 <button
                   onClick={handleCommit}

@@ -20,8 +20,6 @@ export interface UserState {
   completedAt: string | null;
   cravingLogs: CravingLog[];
   dailyCheckins: DailyCheckin[];
-  cigarettesPerDay: number;
-  pricePerPack: number;
 }
 
 export interface ChapterContent {
